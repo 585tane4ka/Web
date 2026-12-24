@@ -1,0 +1,9 @@
+services:
+  php-lab4:
+    build: .
+    container_name: php-lab4-container
+    ports:
+      - "8085:80"
+    volumes:
+      - .:/var/www/html
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+services:
+  php-lab2:
+    build: .
+    container_name: php-lab2-container
+    ports:
+      - "8082:80"
+    volumes:
+      - .:/var/www/html
+    restart: unless-stopped
