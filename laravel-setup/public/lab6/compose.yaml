@@ -1,0 +1,25 @@
+services:
+  php-lab6:
+    build: .
+    container_name: php-lab6-container
+    ports:
+      - "8087:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - mysql-lab6
+    restart: unless-stopped
+
+  mysql-lab6:
+    image: mysql:8.0
+    container_name: mysql-lab6-container
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: users_db
+    volumes:
+      - ./dump.sql:/docker-entrypoint-initdb.d/dump.sql
+      - lab6_db_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  lab6_db_data:

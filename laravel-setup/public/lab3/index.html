@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота № 2 — Файли та файлова структура</title>
+</head>
+<body>
+    <h1>Файли та файлова структура у PHP</h1>
+
+    <h2>1. Завантаження зображення на сервер</h2>
+    <form action="process.php" method="post" enctype="multipart/form-data">
+        <label>Оберіть зображення (png, jpg, jpeg, до 2 МБ):</label><br><br>
+        <input type="file" name="user_file" accept=".png,.jpg,.jpeg" required><br><br>
+        <input type="submit" value="Завантажити файл">
+    </form>
+
+    <hr>
+
+    <h2>2. Запис тексту у файл log.txt</h2>
+    <form action="text.php" method="post">
+        <label>Введіть текст для запису:</label><br><br>
+        <textarea name="message" rows="4" cols="45" required></textarea><br><br>
+        <input type="submit" value="Записати та переглянути log.txt">
+    </form>
+
+    <hr>
+
+    <p>
+        <a href="list.php">Переглянути список файлів у uploads/</a> |
+        <a href="text.php">Переглянути вміст log.txt</a>
+    </p>
+</body>
+</html>
