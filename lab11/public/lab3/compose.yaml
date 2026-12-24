@@ -1,0 +1,9 @@
+services:
+  php-lab3:
+    build: .
+    container_name: php-lab3-container
+    ports:
+      - "8083:80"
+    volumes:
+      - .:/var/www/html
+    restart: unless-stopped

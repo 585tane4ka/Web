@@ -1,0 +1,9 @@
+services:
+  php-lab5:
+    build: .
+    container_name: php-lab5-container
+    ports:
+      - "8086:80"
+    volumes:
+      - .:/var/www/html
+    restart: unless-stopped
