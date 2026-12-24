@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота № 4 — Кешування</title>
+    <link rel="stylesheet" href="cached-style.php">
+</head>
+<body>
+    <h1>Лабораторна робота № 4: Кешування у PHP</h1>
+
+    <div class="card">
+        <h2>Крок 1. Клієнтське кешування (HTTP-заголовки)</h2>
+        <p>Ця сторінка підключає <code>cached-style.php</code> (CSS) та <code>cached-image.php</code> (PNG) із заголовками <code>Cache-Control: public, max-age=86400</code> та <code>Expires</code> (+1 день).</p>
+        <p><img src="cached-image.php" alt="Кешоване PNG-зображення" width="64" height="64" style="border:1px solid #ccc; border-radius:6px;"></p>
+        <p><em>Як перевірити:</em> відкрий DevTools (<code>F12</code>) → вкладка <strong>Network</strong> → онови сторінку (<code>Ctrl + R</code>). У колонці <strong>Size</strong> для <code>cached-style.php</code> і <code>cached-image.php</code> з’явиться <code>(disk cache)</code> або <code>(memory cache)</code>.</p>
+    </div>
+
+    <div class="card">
+        <h2>Крок 2. Серверне кешування у файл</h2>
+        <p>Генерація 1000 рядків таблиці з <code>sleep(3)</code> та збереженням у <code>cache/report.html</code> на 10 хвилин.</p>
+        <a class="btn" href="generate-report.php">Відкрити generate-report.php</a>
+    </div>
+
+    <div class="card">
+        <h2>Крок 3. Серверне кешування через PHP-сесію</h2>
+        <p>Генерація курсів валют із <code>sleep(2)</code> та збереженням у <code>$_SESSION['cached_data']</code> на 10 хвилин.</p>
+        <a class="btn" href="session-cache.php">Відкрити session-cache.php</a>
+    </div>
+
+    <div class="card">
+        <h2>Крок 4. Очищення серверного кешу</h2>
+        <a class="btn btn-danger" href="clear-cache.php?type=all">Очистити весь серверний кеш</a>
+    </div>
+</body>
+</html>
